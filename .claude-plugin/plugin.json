@@ -6,6 +6,7 @@
     "name": "yushanwebdev"
   },
   "repository": "https://github.com/yushanwebdev/yustack",
+  "license": "MIT",
   "keywords": ["sdlc", "skills", "agents-md", "documentation", "code-review"],
   "skills": [
     "./skills/outcome",
