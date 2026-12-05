@@ -1,0 +1,17 @@
+{
+  "name": "yustack",
+  "version": "0.1.0",
+  "description": "Five skills that cover the software lifecycle (outcome, deepen, build, cross-review, release) and create and maintain a repo's agent docs as they go.",
+  "author": {
+    "name": "yushanwebdev"
+  },
+  "repository": "https://github.com/yushanwebdev/yustack",
+  "keywords": ["sdlc", "skills", "agents-md", "documentation", "code-review"],
+  "skills": [
+    "./skills/outcome",
+    "./skills/deepen",
+    "./skills/build",
+    "./skills/cross-review",
+    "./skills/release"
+  ]
+}

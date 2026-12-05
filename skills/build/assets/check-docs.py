@@ -7,9 +7,11 @@
 `check`
   - Every local Markdown link and every CLAUDE.md / AGENTS.md `@path` import resolves.
   - Every env var the code reads is listed in `.env.example`, with a comment saying what it does.
-  - No task research, plans, notes or handoff files are committed (they belong in `.scratch/` or
-    the PR/issue). Files under `docs/` are exempt. A file that must stay temporarily, such as a
-    migration plan coordinating several PRs, can opt out in its first 5 lines with:
+  - Nothing under `.scratch/` is committed, and no task research, plans, notes or handoff files sit
+    at the repository root (they belong in `.scratch/` or the PR/issue). Only root-level files are
+    judged by name, so `src/content/pricing-plans.md` is fine. A root file that must stay
+    temporarily, such as a migration plan coordinating several PRs, can opt out in its first 5
+    lines with:
         <!-- keep-in-repo: owner=@someone until=<condition for deleting it> -->
 
 `run`
@@ -30,6 +32,8 @@ from pathlib import Path
 SKIP_DIRS = {
     ".git", "node_modules", "vendor", "dist", "build", "out", "target", "coverage",
     ".scratch", ".venv", "venv", "__pycache__", ".next", ".nuxt", ".svelte-kit", ".turbo",
+    # Installed agent skills carry templates whose links only resolve once copied into place.
+    ".agents", ".claude", ".codex", ".cursor", ".gemini",
 }
 IMPORT_FILES = {"CLAUDE.md", "CLAUDE.local.md", "AGENTS.md"}
 
@@ -199,7 +203,7 @@ def check_task_files(root: Path) -> list[str]:
         if path.parts[0] == ".scratch":
             errors.append(f"{rel}: .scratch/ is for local notes only; remove it from git")
             continue
-        if path.parts[0] == "docs" or path.suffix.lower() not in TASK_FILE_EXTS:
+        if len(path.parts) != 1 or path.suffix.lower() not in TASK_FILE_EXTS:
             continue
         if not TASK_FILE_RE.search(path.stem) or re.search(r"release[-_. ]?notes", path.stem, re.I):
             continue

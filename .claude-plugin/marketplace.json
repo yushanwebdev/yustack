@@ -1,0 +1,16 @@
+{
+  "name": "yushanwebdev",
+  "owner": {
+    "name": "yushanwebdev"
+  },
+  "description": "Lifecycle skills that keep a repo ready for coding agents.",
+  "plugins": [
+    {
+      "name": "yustack",
+      "source": "./",
+      "description": "Five skills that cover the software lifecycle and create and maintain a repo's agent docs as they go.",
+      "category": "engineering",
+      "keywords": ["sdlc", "skills", "agents-md", "documentation"]
+    }
+  ]
+}

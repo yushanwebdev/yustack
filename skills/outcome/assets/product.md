@@ -1,9 +1,8 @@
 # Product
 
 <!--
-The "why" an agent can't read from the code. Keep it about intent and constraints,
-not implementation: implementation details here go stale and mislead.
-Delete this comment and every TODO once filled in.
+The 'why' an agent can't read from the code: intent and constraints, not implementation,
+which goes stale here and misleads. Delete this comment and every TODO once filled in.
 -->
 
 ## What it is
@@ -26,7 +25,7 @@ The journeys that must keep working. Each should have an end-to-end test; link i
 
 ## Non-goals
 
-Things we deliberately don't do, so agents don't "helpfully" add them.
+Things we deliberately don't do, so agents don't add them unasked.
 
 - TODO
 

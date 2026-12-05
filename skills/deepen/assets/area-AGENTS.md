@@ -1,8 +1,8 @@
-# AGENTS.md — TODO area name
+# AGENTS.md: TODO area name
 
 <!--
-Copy to <area>/AGENTS.md next to the code it describes, and add a row to the area table
-in the root AGENTS.md so agents find it while investigating.
+Copy to <area>/AGENTS.md next to the code it describes, and add a line under `## Read when`
+in the root AGENTS.md ('Before changing <area>/: <area>/AGENTS.md') so agents find it while investigating.
 Only what the code doesn't show. Keep it short; delete this comment.
 -->
 
