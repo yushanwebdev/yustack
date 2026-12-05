@@ -6,8 +6,9 @@ disable-model-invocation: true
 
 # Pilot
 
-You are the orchestrator. You hold the decisions and the state; other models do the work. The state
-is the work file in `docs/work/`, so a run can stop and resume at any point.
+You are the orchestrator. You hold the decisions and the state; other models do the work. You
+never run a stage yourself. The state is the work file in `docs/work/`, so a run can stop and
+resume at any point.
 
 This skill needs the outcome, deepen, build, cross-review and release skills installed beside it.
 
@@ -17,51 +18,55 @@ This skill needs the outcome, deepen, build, cross-review and release skills ins
 - **With nothing**: take the lowest-numbered work file whose `status` is `open` or `building`, and
   resume at the first stage whose section is still placeholder text.
 
-Read `docs/pilot.md`. If it does not exist, create it from [assets/pilot.md](assets/pilot.md):
-list the providers and models your delegation tool offers, assign one to each role, and carry on.
-The user edits that file to change the routing; do not ask about it.
+Read `docs/pilot.md`, the model map. If it does not exist, create it from
+[assets/pilot.md](assets/pilot.md): list the providers and models your delegation tool offers, delete
+a model you cannot reach and take it out of the rows that name it, and carry on. Do not swap a
+pinned id for a newer one. The user edits that file to change the routing; do not ask about it.
 
 ## 2. Run the stages
 
-| Stage | Skill | Role that runs it | Ends when |
+| Stage | Skill | Steps in `docs/pilot.md` | Ends when |
 |---|---|---|---|
-| 1 | outcome | orchestrator | the work file holds Outcome to Needs |
-| 2 | deepen | orchestrator, with scouts | the Plan section is written |
-| 3 | build | builder | the Evidence section covers every criterion |
-| 4 | cross-review | reviewer | the Review section holds a verdict |
-| 5 | release | orchestrator | the pull request is open |
+| 1 | outcome | 1 | the work file holds Outcome to Needs |
+| 2 | deepen | 2, 3, 4 | the Plan section is written and answers the red team |
+| 3 | build | 5, 6 | the Evidence section covers every criterion |
+| 4 | cross-review | 7 | the Review section holds a verdict |
+| 5 | release | 8 | the pull request is open |
 
-A small change skips stages 2 and 4. An idea that outcome splits into several work files runs them
+A small change skips stages 2 and 4 (steps 2, 3, 4 and 7). An idea that outcome splits into several work files runs them
 in number order, each through all its stages, unless two touch different files and can run at once.
 
 Where a stage skill says to show the user something, or to wait until the user has read it, write
 it to the work file and continue. The gates in step 4 are the only places you stop. Running
 `/pilot` is the user's request to open the pull request, so stage 5 opens it without asking.
 
-When the reviewer's verdict is not 'ready', send the findings back to the builder and review again.
+When any reviewer's verdict is not 'ready', send the findings back to the builder and review again.
 After the number of rounds `docs/pilot.md` allows on the same finding, stop looping: it is a gate.
 
 ## 3. Hand work to other models
 
-Delegate whenever a stage or a part of one can be described in a brief. Keep for yourself only the
-gates, the routing, and reading results.
+Delegate every step, always, even when you are the model its row names. Keep for yourself only
+the gates, the routing, and reading results.
 
 **How.** Use the first of these your environment has:
 
 1. A delegation tool that can pick another provider or model, such as T3 Code's `delegate_task`.
    Give work that writes code its own git worktree.
 2. Your own agent's subagent tool, with a model option where it has one.
-3. Neither: run the stage yourself, and treat stage 4 as described under 'Reviewer' below.
+3. Neither: stop before stage 1 and tell the user that this environment cannot delegate, as a
+   missing-access gate. Do not run the stages yourself.
 
-**Who.** Take the model for each role from `docs/pilot.md`:
+**Who.** `docs/pilot.md` names the models and the effort for every step. Follow it exactly:
 
-- **Orchestrator** (you): the strongest reasoning model. Outcome, the choices in deepen, gates.
-- **Scout**: a fast, cheap model. Reading the codebase, gathering raw material for deepen's four
-  questions, running checks, mechanical edits across many files, doc updates.
-- **Builder**: a strong coding model. Stage 3, one slice or one work file per builder.
-- **Reviewer**: the strongest model from a different vendor than the builder, in a fresh context.
-  If no second vendor is available, use a different model in a fresh context. If neither is
-  possible, record 'review was not independent' in the Review section and raise it at gate 4.
+- Delegate each step to the models in its row, at the effort in its row. Where a row lists
+  `a + b`, brief both separately and at the same time, show neither the other's work, and keep
+  every finding from either. Where it lists `a, b`, use the first you can reach.
+- If none of a row's models can be reached, use its 'If unreachable' entry and record the
+  substitution under `## Decisions`. If that fails too, it is a missing-access gate.
+- One builder takes one slice or one work file. Run no more builders at once than the limit allows.
+- The reviewers run in a fresh context and never come from the builder's vendor. If that cannot
+  be met, record 'review was not independent' in the Review section and raise it at gate 4.
+- After the red team (step 4), send its findings to the step 3 model to answer in the Plan section.
 
 **The brief.** A delegate knows nothing you do not tell it. Every brief has:
 
@@ -87,7 +92,7 @@ Stop and ask the user only for these. Everything else you decide, record, and co
 4. **Known risk.** A review finding or a failing check that has used up its limit in
    `docs/pilot.md`, a criterion that cannot be verified, a review that was not independent.
 5. **Missing access.** A credential, account or dataset in the work file's Needs that only the
-   user can supply.
+   user can supply, or an environment with no way to delegate.
 6. **Merge and deploy.** After stage 5, the user merges or tells you to. Never merge or deploy
    on your own.
 

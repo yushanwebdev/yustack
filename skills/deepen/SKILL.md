@@ -1,6 +1,8 @@
 ---
 name: deepen
 description: Turn a work file in docs/work/ into a plan that a leading practitioner would respect, checked from several fields and by a red team, with an outside check that proves the result. Use after the work file exists and before code, for anything larger than a small change.
+model: opus
+effort: high
 ---
 
 # Deepen

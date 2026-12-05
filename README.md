@@ -10,16 +10,20 @@ A product factory for coding agents. You give `/pilot` an idea. It takes the wor
 /pilot let customers export their invoices as CSV
 ```
 
-[`/pilot`](skills/pilot/SKILL.md) is the orchestrator. It keeps the decisions and the state, and delegates the work:
+[`/pilot`](skills/pilot/SKILL.md) is the orchestrator. It keeps the decisions and the state, and delegates every stage, always:
 
-| Role | Model | Does |
+| Step | Models | Effort |
 |---|---|---|
-| Orchestrator | strongest reasoning model | outcome, design choices, gates, checking results |
-| Scout | fast, cheap model | reading the codebase, running checks, mechanical edits |
-| Builder | strong coding model | the checks and the code |
-| Reviewer | strongest model from a different vendor than the builder | reviewing the diff in a fresh context |
+| Outcome | Claude Opus 5.5 | high |
+| Research for the plan | Claude Haiku 5.5 | low |
+| Plan | Claude Opus 5.5 | high |
+| Red team the plan | GPT-6.2 Sol and Gemini 4 Neon, separately | high |
+| Build | Claude Sonnet 5.5 | medium |
+| Checks and doc updates | Claude Haiku 5.5 | low |
+| Review | GPT-6.2 Sol and Gemini 4 Neon, separately | high |
+| Release | Claude Haiku 5.5 | low |
 
-The first run writes this routing to `docs/pilot.md` in your project, from the models your tool offers. Edit that file to change it.
+This model map lives in `docs/pilot.md` in your project, created on the first run from [the default](skills/pilot/assets/pilot.md). Each row names the models, the effort, and what to use when a model cannot be reached. Edit a row to change the routing.
 
 It stops for you at six gates and nowhere else:
 
@@ -32,7 +36,7 @@ It stops for you at six gates and nowhere else:
 
 Questions are batched into one message, each with a recommendation, and every answer is recorded in the work file. Run `/pilot` with no idea to resume open work.
 
-In [T3 Code](https://t3.codes/), the pilot delegates through the `delegate_task` tool, which can pick another provider or model and give a builder its own git worktree. In an agent without it, the pilot falls back to that agent's own subagents. Set the thread to Auto or Full access for an unattended run, because Supervised asks before every command.
+In [T3 Code](https://t3.codes/), the pilot delegates through the `delegate_task` tool, which can pick another provider or model and give a builder its own git worktree. In an agent without it, the pilot falls back to that agent's own subagents. Where neither exists, it stops and says so instead of doing the work itself. Set the thread to Auto or Full access for an unattended run, because Supervised asks before every command.
 
 ## The skills
 

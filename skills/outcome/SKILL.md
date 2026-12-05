@@ -1,6 +1,8 @@
 ---
 name: outcome
 description: Turn an idea, request or task into the outcome behind it, with a signal that shows it is met, and record it as a work file in docs/work/. Use at the start of any piece of work, before design or code, and when setting a standing goal such as 'keep the app crash-free'.
+model: opus
+effort: high
 ---
 
 # Outcome
