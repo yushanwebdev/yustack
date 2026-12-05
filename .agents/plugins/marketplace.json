@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "yustack",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "One orchestrator skill and five lifecycle skills that take an idea to an open pull request and stop only for human decisions.",
       "source": {
         "source": "local",

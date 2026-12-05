@@ -1,6 +1,6 @@
 {
   "name": "yustack",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A product factory for coding agents: one orchestrator skill and five lifecycle skills that take an idea to an open pull request, hand work to other models, and stop only for human decisions.",
   "author": {
     "name": "yushanwebdev"
