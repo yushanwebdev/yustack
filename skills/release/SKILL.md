@@ -10,7 +10,8 @@ disable-model-invocation: true
 
 - The working tree is clean and the branch is not the default branch.
 - The `sh verify` block in `AGENTS.md` passes now. Run it; an earlier pass does not count.
-- Review findings are fixed, or the user has accepted each open one.
+- The work file's Evidence section covers every acceptance criterion.
+- The Review section's latest verdict is ready, or the user has accepted each open finding.
 
 If any of these fails, stop and say which.
 
@@ -18,9 +19,10 @@ If any of these fails, stop and say which.
 
 If `.github/pull_request_template.md` does not exist, copy
 [assets/pull_request_template.md](assets/pull_request_template.md) there. Write the PR body from the
-template:
+template, taking the content from the work file:
 
-- Verification record: the commands you ran and their real output.
+- Work file: its path.
+- Verification record: from the Evidence section.
 - Acceptance criteria not verified, and why.
 - Merge danger: whether the change can be undone, and what it touches if it goes wrong.
 
@@ -44,10 +46,14 @@ do, and add its line under `## Read when` in `AGENTS.md`.
 
 ## 5. Close the task
 
-- Run the issue's signal against the released change and report the result.
-- Move anything lasting from the PR and `.scratch/` into the durable docs: a term into the glossary,
-  a decision into an ADR, a surprise into `## Gotchas`.
+- Run the work file's signal against the released change.
+- Fill in `## Shipped` in the work file: what was released, where, and the signal's result. Set
+  `status: shipped` and the `shipped` date.
+- Move anything lasting from the work file and `.scratch/` into the durable docs: a term into the
+  glossary, a decision into an ADR, a surprise into `## Gotchas`.
 - Delete this task's files in `.scratch/`.
 
-Done when the issue's signal passes on the released change, or you have reported why it cannot be
+A shipped work file is history. Leave it in place and do not edit it again.
+
+Done when the work file's signal passes on the released change, or you have reported why it cannot be
 checked.

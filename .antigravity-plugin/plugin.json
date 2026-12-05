@@ -2,11 +2,11 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "yustack",
   "displayName": "yustack",
-  "version": "0.1.0",
-  "description": "Five skills that take work from idea to release (outcome, deepen, build, cross-review, release) and create and maintain a repo's agent docs.",
+  "version": "0.2.0",
+  "description": "A product factory: one orchestrator skill and five lifecycle skills take an idea to an open pull request and stop only for human decisions.",
   "suggestedPrompts": [
-    "Find the outcome behind this request and write the issue",
-    "Turn this issue into a plan a leading practitioner would respect",
+    "Pilot this idea to a pull request and come back only when you need a decision",
+    "Turn this work file into a plan a leading practitioner would respect",
     "Build this change check-first and keep the agent docs true"
   ],
   "author": {

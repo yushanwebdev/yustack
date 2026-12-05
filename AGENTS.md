@@ -18,13 +18,15 @@ python3 -c "import json; m=[json.load(open(f)) for f in ('.claude-plugin/plugin.
 |---|---|
 | Each skill folder works when copied alone: it links only to files inside itself | review |
 | A new skill is listed in `.claude-plugin/plugin.json` and the README table | review |
-| A doc a skill creates has exactly one owning skill | review |
+| A doc a skill creates, and each section of a work file, has exactly one owning skill | review |
 | The Claude Code, Codex and Antigravity manifests agree on name and version | the `sh verify` block |
 
 ## Gotchas
 
 - Each agent has its own manifest: `.claude-plugin/`, `.codex-plugin/` plus `.agents/plugins/marketplace.json`,
   and `.antigravity-plugin/`. Antigravity's schema rejects unknown fields, so add only fields its docs list.
+- `pilot` drives the other five skills by name, so it is the one skill that does not work when copied
+  alone. Its override of their 'show the user' steps lives only in `skills/pilot/SKILL.md`.
 - Some installers copy one skill folder at a time, so a shared folder across skills would break them.
 - `skills/build/assets/check-docs.py` skips `.claude`, `.agents`, `.codex`, `.cursor` and `.gemini`,
   because installed skill assets contain links that only resolve after copying.

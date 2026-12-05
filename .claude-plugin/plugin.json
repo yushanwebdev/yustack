@@ -1,7 +1,7 @@
 {
   "name": "yustack",
-  "version": "0.1.0",
-  "description": "Five skills that cover the software lifecycle (outcome, deepen, build, cross-review, release) and create and maintain a repo's agent docs as they go.",
+  "version": "0.2.0",
+  "description": "A product factory for coding agents: one orchestrator skill and five lifecycle skills that take an idea to an open pull request, hand work to other models, and stop only for human decisions.",
   "author": {
     "name": "yushanwebdev"
   },
@@ -9,6 +9,7 @@
   "license": "MIT",
   "keywords": ["sdlc", "skills", "agents-md", "documentation", "code-review"],
   "skills": [
+    "./skills/pilot",
     "./skills/outcome",
     "./skills/deepen",
     "./skills/build",

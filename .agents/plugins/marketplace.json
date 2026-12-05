@@ -6,8 +6,8 @@
   "plugins": [
     {
       "name": "yustack",
-      "version": "0.1.0",
-      "description": "Five skills that cover the software lifecycle and create and maintain a repo's agent docs as they go.",
+      "version": "0.2.0",
+      "description": "One orchestrator skill and five lifecycle skills that take an idea to an open pull request and stop only for human decisions.",
       "source": {
         "source": "local",
         "path": "./"

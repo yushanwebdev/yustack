@@ -44,5 +44,7 @@ Delete a row once the mistake is impossible.
 
 - `TODO: one line per doc that exists, worded by when to read it, e.g. Before naming a new concept: glossary in docs/product.md`
 
-Working notes go in `.scratch/`; the lasting record is the issue or PR.
+Each piece of work has one file in `docs/work/`. Only files with `status: open` or `building` describe
+current work; a shipped one is history, so check its file paths against the code before relying on them.
+Throwaway notes go in `.scratch/`.
 If your change makes a line in these docs untrue, fix or delete that line in the same PR, and report the commands you ran and their output.

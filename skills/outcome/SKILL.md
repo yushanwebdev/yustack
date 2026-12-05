@@ -1,18 +1,19 @@
 ---
 name: outcome
-description: Turn an idea, request or task into the outcome behind it, with a signal that shows it is met, and record it as an issue. Use at the start of any piece of work, before design or code, and when setting a standing goal such as 'keep the app crash-free'.
+description: Turn an idea, request or task into the outcome behind it, with a signal that shows it is met, and record it as a work file in docs/work/. Use at the start of any piece of work, before design or code, and when setting a standing goal such as 'keep the app crash-free'.
 ---
 
 # Outcome
 
-A task is the user's best guess at how to get a result. Find the result, then write it down where the
-rest of the work can read it.
+A task is the user's best guess at how to get a result. Find the result, then write it down in the
+repo where the rest of the work can read it.
 
 ## 1. Find the outcome
 
 Ask what should be true once this is done, and what the user wants to happen next after that. Ask one
 question at a time, each with your recommended answer so the user can accept it in a word. Read the
-repo and `docs/product.md` first, and skip any question they already answer.
+repo, `docs/product.md` and the open files in `docs/work/` first, and skip any question they already
+answer.
 
 Done when you can state the outcome in one sentence and the user agrees with it.
 
@@ -30,21 +31,20 @@ data, credentials the user must supply. Mark each as present or missing.
 
 Done when every missing item has an owner.
 
-## 4. Record the issue
+## 4. Write the work file
 
-Draft the issue with these headings, show it to the user, and create it only on their yes.
+Copy [assets/work.md](assets/work.md) to `docs/work/NNN-short-title.md`, where `NNN` is the next
+unused three-digit number in that folder. Fill in the frontmatter and the sections from Outcome to
+Needs. Leave Decisions, Plan, Evidence, Review and Shipped as they are: other skills own those sections.
 
-- **Outcome**: the sentence from step 1.
-- **Signal**: from step 2.
-- **Acceptance criteria**: each one checkable, each one a slice a user could see.
-- **Out of scope**: what this deliberately leaves out.
-- **Needs**: from step 3.
+An idea too large for one work file becomes several, each with an outcome a user could see on its
+own, numbered in the order they should be built.
 
-Use the repo's tracker: `gh issue create` when the remote is GitHub, otherwise the tracker the user
-names, otherwise `.scratch/issues/<slug>.md`.
+For a standing outcome ('keep X true'), add a **Recurring check** line under Signal: what runs, how
+often, and what starts work when it fails.
 
-For a standing outcome ('keep X true'), add **Recurring check**: what runs, how often, and what
-starts work when it fails.
+Done when the file exists, its sections from Outcome to Needs hold no placeholder text, and the user
+has read it.
 
 ## 5. Keep the product doc true
 
@@ -53,8 +53,8 @@ glossary. If it does not exist, create it from [assets/product.md](assets/produc
 the sections this conversation answered and deleting the rest.
 
 Then add what this conversation changed: a new domain term (with its name in code), a non-goal, a
-core flow, a constraint. If the repo has an `AGENTS.md` with a `## Read when` section and no line for
-this doc, add one worded by when to read it.
+core flow, a constraint. If the repo has an `AGENTS.md` with a `## Read when` section, make sure it
+has a line for `docs/product.md` and one for `docs/work/`, each worded by when to read it.
 
 Done when every term, non-goal, flow and constraint agreed in this conversation is in the doc, and the
 doc has no `TODO`.

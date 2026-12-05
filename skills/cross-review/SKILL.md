@@ -1,6 +1,6 @@
 ---
 name: cross-review
-description: Review a diff against its issue from outside the session that wrote it, keeping only findings backed by evidence. Use after a change is built and before it is released, in a fresh session and where possible with a different vendor's model from the author's.
+description: Review a diff against its work file in docs/work/ from outside the session that wrote it, keeping only findings backed by evidence. Use after a change is built and before it is released, in a fresh session and where possible with a different vendor's model from the author's.
 ---
 
 # Cross-review
@@ -10,21 +10,22 @@ The author cannot judge its own work. This review is only worth running from out
 ## 0. Check you are outside
 
 If this session wrote the code under review, say so and stop: ask the user to run the review in a
-fresh session with another model, or start a subagent that receives the diff and the issue and none
+fresh session with another model, or start a subagent that receives the diff and the work file and none
 of this conversation.
 
 ## 1. Gather the inputs
 
 - The diff from the base branch: `git diff <base>...HEAD`.
-- The issue: outcome, signal, acceptance criteria, plan, risks.
+- The work file in `docs/work/`: outcome, signal, acceptance criteria, plan, risks, evidence.
 - The `## Rules` table in `AGENTS.md`.
 
 Done when you have all three, or have told the user which is missing.
 
-## 2. Check it against the issue
+## 2. Check it against the work file
 
 For every acceptance criterion: is it implemented, and is there a check that would fail if it broke?
-For every risk in the plan: is it covered?
+For every risk in the plan: is it covered? For every line of evidence: rerun the command and
+compare.
 
 Done when each criterion and risk is marked met, unmet or untested.
 
@@ -40,7 +41,11 @@ linter owns that.
 
 List findings most severe first. Each one has the file and line, what happens, and the evidence (the
 command and its output). End with one verdict: ready, ready after the listed fixes, or not ready.
-Post it to the PR only on the user's yes.
+
+Write the report under `## Review` in the work file, with the date and the model that reviewed.
+When fixes follow, the next review adds a new dated entry below the old one.
+
+Done when the Review section holds the findings and the verdict.
 
 ## 5. Turn a repeat into a rule
 

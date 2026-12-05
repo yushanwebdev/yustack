@@ -8,7 +8,7 @@
   - Every local Markdown link and every CLAUDE.md / AGENTS.md `@path` import resolves.
   - Every env var the code reads is listed in `.env.example`, with a comment saying what it does.
   - Nothing under `.scratch/` is committed, and no task research, plans, notes or handoff files sit
-    at the repository root (they belong in `.scratch/` or the PR/issue). Only root-level files are
+    at the repository root (they belong in `docs/work/` or `.scratch/`). Only root-level files are
     judged by name, so `src/content/pricing-plans.md` is fine. A root file that must stay
     temporarily, such as a migration plan coordinating several PRs, can opt out in its first 5
     lines with:
@@ -210,8 +210,8 @@ def check_task_files(root: Path) -> list[str]:
         head = "\n".join((root / rel).read_text(encoding="utf-8", errors="ignore").splitlines()[:5])
         if not KEEP_RE.search(head):
             errors.append(
-                f"{rel}: looks like a task plan/research/notes file. Move it to the PR description,"
-                " an issue comment or .scratch/, or add <!-- keep-in-repo: owner=... until=... -->"
+                f"{rel}: looks like a task plan/research/notes file. Move it to docs/work/"
+                " or .scratch/, or add <!-- keep-in-repo: owner=... until=... -->"
             )
     return errors
 

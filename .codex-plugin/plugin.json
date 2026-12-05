@@ -1,7 +1,7 @@
 {
   "name": "yustack",
-  "version": "0.1.0",
-  "description": "Five skills that cover the software lifecycle (outcome, deepen, build, cross-review, release) and create and maintain a repo's agent docs as they go.",
+  "version": "0.2.0",
+  "description": "A product factory for coding agents: one orchestrator skill and five lifecycle skills that take an idea to an open pull request, hand work to other models, and stop only for human decisions.",
   "author": {
     "name": "yushanwebdev"
   },
@@ -10,13 +10,13 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "yustack",
-    "shortDescription": "Five lifecycle skills that create and maintain a repo's agent docs.",
-    "longDescription": "yustack takes a piece of work from idea to release with five skills: outcome, deepen, build, cross-review and release. Each skill creates the agent docs it owns the first time they are needed and keeps them true afterwards.",
+    "shortDescription": "A product factory: idea to open pull request, stopping only for human decisions.",
+    "longDescription": "yustack takes a piece of work from idea to an open pull request. The pilot skill orchestrates five lifecycle skills (outcome, deepen, build, cross-review, release), hands each stage to a suitable model, and returns to you only for decisions a human must make. Every document lives in the repo as Markdown.",
     "developerName": "yushanwebdev",
     "category": "Productivity",
     "capabilities": ["Interactive", "Read", "Write"],
     "defaultPrompt": [
-      "Find the outcome behind this request and write the issue",
+      "Pilot this idea to a pull request and come back only when you need a decision",
       "Build this change check-first and keep the agent docs true"
     ]
   }

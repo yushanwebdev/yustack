@@ -9,12 +9,17 @@ description: Implement a bug fix or feature check-first, in small verified slice
 
 If the repo root has no `AGENTS.md`, read [FIRST-RUN.md](FIRST-RUN.md) and do it before step 1.
 
-## 1. Classify the task
+## 1. Find the work file and classify the task
+
+Find the task's work file in `docs/work/` and set its `status` to `building`. A small change needs
+none. For a bug or feature that has none, ask the user for the acceptance criteria and record them:
+with the outcome skill if it is installed, otherwise in a new `docs/work/NNN-short-title.md` with
+Outcome, Signal and Acceptance criteria sections.
 
 Pick one path and say which:
 
 - **Bug**: something that worked, or should, does not.
-- **Feature, criteria clear**: the issue has acceptance criteria you can check.
+- **Feature, criteria clear**: the work file has acceptance criteria you can check.
 - **Feature, design open**: a question such as which layout or which interaction is undecided.
 - **Small change**: a one-line fix, a rename, copy. Skip to step 3.
 
@@ -39,10 +44,12 @@ Done when every acceptance criterion has a passing check.
 ## 4. Prove it
 
 Run the real thing: start the app and use the feature, or call the endpoint and read the response.
-Then run the `sh verify` block from `AGENTS.md`. Report the commands and their output, and list
-anything you could not verify.
+Then run the `sh verify` block from `AGENTS.md`.
 
-Done when the evidence is in your reply, not a summary of it.
+Write the result under `## Evidence` in the work file: for each acceptance criterion, the command
+and the relevant output, then anything you could not verify. Tick the criteria that passed.
+
+Done when the Evidence section holds real output, not a summary of it.
 
 ## 5. Keep the docs true
 

@@ -1,15 +1,15 @@
 ---
 name: deepen
-description: Turn an issue into a plan that a leading practitioner would respect, checked from several fields and by a red team, with an outside check that proves the result. Use after an issue exists and before code, for anything larger than a small change.
+description: Turn a work file in docs/work/ into a plan that a leading practitioner would respect, checked from several fields and by a red team, with an outside check that proves the result. Use after the work file exists and before code, for anything larger than a small change.
 ---
 
 # Deepen
 
-Make the work deeper, not bigger. The output is a plan written into the issue.
+Make the work deeper, not bigger. The output is the Plan section of the work file.
 
 ## 1. Restate the work as verbs
 
-Read the issue. Rewrite the thing to build as what it must do for whom, under what limits. 'A settings
+Read the work file in `docs/work/` (ask which, if more than one is open). Rewrite the thing to build as what it must do for whom, under what limits. 'A settings
 page' becomes 'let an admin change billing details without breaking active subscriptions'.
 
 Done when the restatement names an actor, an action and a constraint.
@@ -18,7 +18,7 @@ Done when the restatement names an actor, an action and a constraint.
 
 Answer each from the repo and your own knowledge before asking the user anything.
 
-1. What would a top practitioner in this field do here that the issue does not ask for?
+1. What would a top practitioner in this field do here that the work file does not ask for?
 2. What is the rawest material they would start from, in place of what has been summarised already?
 3. Which specific methods and tools would they use?
 4. What, other than you or the user, would show the result is right?
@@ -46,14 +46,19 @@ preference choice goes to the user, with your recommendation first.
 
 Done when no step of the plan depends on an unmade choice.
 
-## 6. Write the plan into the issue
+## 6. Write the plan into the work file
 
-Show the user the plan, then add it to the issue on their yes.
+Replace the placeholder under `## Plan` in the work file with:
 
 - **Steps**: vertical slices, each ending in a check that passes or fails.
 - **Outside check**: from question 4.
 - **Target**: from step 4.
 - **Risks**: what the attacking field found, and how each is covered.
+
+If the design changed an acceptance criterion or the scope, edit those sections too, and tell the
+user what changed.
+
+Done when the user has read the plan and no step depends on an unmade choice.
 
 ## 7. Record what must outlast the task
 
