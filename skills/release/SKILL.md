@@ -1,6 +1,6 @@
 ---
 name: release
-description: Open the pull request with its evidence, get human sign-off, release, and record what must outlast the task. Runs only when the user types it, because it publishes work.
+description: Open the pull request with its evidence, get human sign-off, release, and record what must outlast the task. Use only when the user types /release or asks in words to open the PR or release. Don't use on your own initiative after finishing a build or review, because it publishes work.
 disable-model-invocation: true
 ---
 

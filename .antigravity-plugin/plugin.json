@@ -1,0 +1,17 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "yustack",
+  "displayName": "yustack",
+  "version": "0.1.0",
+  "description": "Five skills that take work from idea to release (outcome, deepen, build, cross-review, release) and create and maintain a repo's agent docs.",
+  "suggestedPrompts": [
+    "Find the outcome behind this request and write the issue",
+    "Turn this issue into a plan a leading practitioner would respect",
+    "Build this change check-first and keep the agent docs true"
+  ],
+  "author": {
+    "name": "yushanwebdev"
+  },
+  "repository": "https://github.com/yushanwebdev/yustack",
+  "keywords": ["sdlc", "skills", "agents-md", "documentation", "code-review"]
+}

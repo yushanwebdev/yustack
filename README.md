@@ -35,13 +35,30 @@ Claude Code:
 
 Claude Code prefixes plugin skills, so `/build` is `/yustack:build`.
 
-Any other agent (Codex, Gemini CLI, Cursor), or editable copies in your project:
+Codex:
+
+```sh
+codex plugin marketplace add yushanwebdev/yustack
+codex plugin add yustack@yustack
+```
+
+Antigravity:
+
+```sh
+agy plugin install https://github.com/yushanwebdev/yustack
+```
+
+Any other agent (Gemini CLI, Cursor), or editable copies in your project:
 
 ```sh
 npx skills@latest add yushanwebdev/yustack
 ```
 
-These install paths follow the conventions the two source skill repos document. They have not been tested against this repo yet.
+Without a plugin system, copy the folders under `skills/` into the project's `.agents/skills/` (Codex, Antigravity) or `.claude/skills/` (Claude Code).
+
+The manifests follow each tool's published plugin format. None of these install commands has been run against this repo yet.
+
+`/release` publishes work, so it is meant to run only when you ask. Claude Code enforces that through `disable-model-invocation`. Antigravity has no such field, so there the skill relies on its description and on asking for your yes before each outward step.
 
 ## Where the ideas come from
 

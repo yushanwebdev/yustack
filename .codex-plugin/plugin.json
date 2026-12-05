@@ -1,0 +1,22 @@
+{
+  "name": "yustack",
+  "version": "0.1.0",
+  "description": "Five skills that cover the software lifecycle (outcome, deepen, build, cross-review, release) and create and maintain a repo's agent docs as they go.",
+  "author": {
+    "name": "yushanwebdev"
+  },
+  "repository": "https://github.com/yushanwebdev/yustack",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "yustack",
+    "shortDescription": "Five lifecycle skills that create and maintain a repo's agent docs.",
+    "longDescription": "yustack takes a piece of work from idea to release with five skills: outcome, deepen, build, cross-review and release. Each skill creates the agent docs it owns the first time they are needed and keeps them true afterwards.",
+    "developerName": "yushanwebdev",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "defaultPrompt": [
+      "Find the outcome behind this request and write the issue",
+      "Build this change check-first and keep the agent docs true"
+    ]
+  }
+}

@@ -35,7 +35,9 @@ Done when `grep -n "TODO" AGENTS.md` prints nothing.
 - Claude Code: `CLAUDE.md` containing the single line `@AGENTS.md`.
 - Gemini CLI: `.gemini/settings.json` containing `{"context": {"fileName": ["AGENTS.md", "GEMINI.md"]}}`,
   merged into the file if it exists.
-- Codex and Cursor read `AGENTS.md` without configuration.
+- Codex, Cursor and Antigravity read `AGENTS.md` without configuration.
+
+Create only the files for agents the user says they use. Ask once if you cannot tell.
 
 Add `.scratch/` to `.gitignore`.
 
