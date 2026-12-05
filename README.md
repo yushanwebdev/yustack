@@ -2,7 +2,7 @@
 
 A documentation skeleton that lets coding agents (Claude Code, Codex, Gemini, Cursor, ...) build features and fix bugs on their own, in new or existing codebases.
 
-The structure came out of research into Anthropic's official guidance and AI Engineer conference talks. Claude, OpenAI Sol and Gemini then debated it over two rounds and agreed on it. The rule behind it:
+The structure came out of research into Anthropic's official guidance and AI Engineer conference talks. Claude, OpenAI Sol and Gemini then debated it over two rounds and agreed on it. The full research and debate (2026-12-05) are in [research/2026-12-05-agent-docs-structure.md](research/2026-12-05-agent-docs-structure.md). The rule behind it:
 
 > **Commit only intent and contracts that will last. Let tests prove behaviour. Keep each task's working notes in its issue or PR.**
 
@@ -20,6 +20,8 @@ Existing repo: copy the files in, then fill in the `TODO`s. To find them:
 grep -rn "TODO" AGENTS.md docs/ .github/
 ```
 
+Then delete `research/`. It explains why the template looks this way and isn't one of your project's working docs.
+
 ## What's in it
 
 ```
@@ -34,6 +36,7 @@ docs/_templates/area-AGENTS.md   Copy to <area>/AGENTS.md next to the code: inva
 .github/pull_request_template.md Plan, verification record, lasting findings promoted, sign-off
 scripts/check-docs.py            Fails CI when a doc link or @import points at a missing file
 .gitignore                       Ignores .scratch/ for ephemeral research and plans
+research/                        The dated research and debate behind this template (delete after use)
 ```
 
 ## The principles
