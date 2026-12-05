@@ -1,6 +1,6 @@
 name: Docs freshness
 
-# No path filter: deleting or moving a code file can break a doc link too.
+# No path filter: deleting a file, adding an env var or renaming a script can break docs too.
 on:
   pull_request:
   push:
@@ -11,11 +11,32 @@ permissions:
 
 jobs:
   check:
+    name: Links, @imports, env vars
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Check doc links and @imports resolve
-        run: python3 scripts/check-docs.py
+      - run: python3 scripts/check-docs.py check
+
+  commands:
+    name: Documented commands still run
+    runs-on: ubuntu-latest
+    # TODO: add services the bootstrap block needs, e.g.
+    # services:
+    #   postgres:
+    #     image: postgres:16
+    #     env: { POSTGRES_PASSWORD: postgres }
+    #     ports: ["5432:5432"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # TODO: add your toolchain, e.g.
+      # - uses: pnpm/action-setup@v4
+      # - uses: actions/setup-node@v4
+      #   with: { node-version: 22, cache: pnpm }
+      - name: Run the `sh bootstrap` and `sh verify` blocks in AGENTS.md
+        run: python3 scripts/check-docs.py run

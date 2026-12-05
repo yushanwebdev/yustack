@@ -33,8 +33,9 @@ docs/decisions/                  ADRs, only for decisions that stop harmful chan
 docs/runbooks/                   High-risk procedures that can't be automated yet
 docs/_templates/area-AGENTS.md   Copy to <area>/AGENTS.md next to the code: invariants, compatibility, example to copy
 .github/ISSUE_TEMPLATE/          Feature (acceptance criteria) and bug (repro, "fixed means") forms
-.github/pull_request_template.md Plan, verification record, lasting findings promoted, sign-off
-scripts/check-docs.py            Fails CI when a doc link or @import points at a missing file
+.github/pull_request_template.md Plan, verification record, docs-kept-current checklist, sign-off
+scripts/check-docs.py            CI checks: links and @imports resolve, env vars read by code are documented
+                                 in .env.example, and the bootstrap/verify command blocks in AGENTS.md still run
 .gitignore                       Ignores .scratch/ for ephemeral research and plans
 research/                        The dated research and debate behind this template (delete after use)
 ```
@@ -50,6 +51,18 @@ research/                        The dated research and debate behind this templ
 7. **Say which source wins.** Contracts > tests > production behaviour > prose, with a named person to escalate to, so agents don't "fix" quirks that are there on purpose.
 8. **Ask for evidence.** Every PR carries the commands run, their output, and anything left unverified.
 9. **Scale ceremony to the task.** A one-line fix needs no plan. A cross-module feature needs research and a reviewed plan.
+
+## How the docs stay current
+
+Three layers, from softest to hardest:
+
+1. **A trigger table in `AGENTS.md`** ("Keeping these docs current"). It tells the agent which change requires which doc update ("added an env var → Bootstrap block + `.env.example`"). Agents follow specific triggers far more reliably than "keep docs up to date", and every agent reads this file at the start of every session.
+2. **The same triggers as the PR checklist.** The agent has to tick or explain each one, and a reviewer can see what was skipped.
+3. **CI, for what can be checked mechanically:**
+   - `python3 scripts/check-docs.py check`: local links and `@imports` resolve. Every env var the code reads (`process.env.X`, `os.getenv("X")`, and other common patterns) is in `.env.example` with a comment.
+   - `python3 scripts/check-docs.py run`: runs the fenced `sh bootstrap` and `sh verify` blocks in `AGENTS.md`, so a renamed or broken command fails the build. Add any services and toolchain the commands need to the `commands` job in `.github/workflows/docs-freshness.yml`.
+
+Whether the prose is still accurate can't be checked mechanically. That stays with code review, helped by the checklist.
 
 ## Optional: enforce with Claude Code hooks
 

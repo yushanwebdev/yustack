@@ -8,28 +8,39 @@ Rules for this file:
 - Keep it under ~150 lines. Only write what an agent can't work out from the code.
 - Don't describe the file tree or architecture; agents read the repo themselves.
 - A rule that must never be broken belongs in a hook, lint rule or CI check, not here.
-- If you've corrected an agent twice for the same thing, add a line.
 Delete this comment and every TODO once filled in.
 -->
 
 ## Bootstrap
 
-<!-- TODO: the shortest path from a fresh clone to a running app with real data. -->
+From a fresh clone to a working app. CI runs the `sh bootstrap` block, then the `sh verify` block,
+so a renamed or broken command fails the build. Only put commands that finish in these blocks.
 
-- Install: `TODO: e.g. pnpm install`
-- Env: `TODO: e.g. cp .env.example .env` (see `.env.example` for what each var does)
-- Seed / fixtures: `TODO: e.g. pnpm db:reset && pnpm db:seed`
-- Local auth: `TODO: e.g. log in as seed user dev@example.com / password, or set AUTH_BYPASS=1`
-- External services: `TODO: what is mocked locally and how (e.g. MSW handlers in test/mocks/)`
-- Run: `TODO: e.g. pnpm dev` → `TODO: http://localhost:3000`
+```sh bootstrap
+# TODO: replace with real commands, e.g.
+# pnpm install
+# cp .env.example .env
+# pnpm db:reset && pnpm db:seed
+```
+
+- Env vars: every var the code reads is in `.env.example` with a comment saying what it does (CI checks).
+- Local auth: `TODO: e.g. log in as the seed user, or set AUTH_BYPASS=1`
+- External services: `TODO: what is mocked locally and how`
+- Run the app: `TODO: e.g. pnpm dev` → `TODO: http://localhost:3000`
 
 ## Verify your work
 
 - One test file (fast loop): `TODO: e.g. pnpm vitest run path/to/file.test.ts`
-- Typecheck: `TODO`
-- Lint: `TODO`
-- Full suite before handing off: `TODO`
 - Tests needing services or credentials: `TODO: list them, so a setup failure isn't mistaken for a regression`
+
+Full check before handing off:
+
+```sh verify
+# TODO: replace with real commands, e.g.
+# pnpm tsc --noEmit
+# pnpm lint
+# pnpm test
+```
 
 Always report evidence: the commands you ran and their output. Record anything you could not verify.
 
@@ -84,6 +95,25 @@ If a change would move behaviour against a higher source, stop and escalate to: 
 |---|---|
 | `TODO: src/billing/` | `TODO: src/billing/AGENTS.md` |
 
+## Keeping these docs current
+
+Part of every task, in the same PR as the code. Before you finish, check your diff against this table:
+
+| If your change… | Update |
+|---|---|
+| adds or renames an env var, seed step, service or setup command | Bootstrap block + `.env.example` |
+| changes how to run, test, lint or typecheck | Verify block |
+| adds a new area or module with its own rules | its `<area>/AGENTS.md` (from `docs/_templates/`) + the area table |
+| introduces, renames or changes the meaning of a domain concept | Glossary in `docs/product.md` |
+| establishes a pattern to copy, or retires an old one | Patterns: copy this, not that |
+| changes a core flow, non-goal or durable constraint | `docs/product.md` |
+| makes or reverses a decision that should stop future "simplifying" | new ADR, or supersede the old one |
+| hit something misleading that cost you time | Gotchas, or the area's `AGENTS.md` |
+| makes a line in any of these docs untrue | fix or delete that line |
+
+Prefer a test, lint rule or hook over a new line of prose when it can enforce the same thing.
+Delete what's no longer true rather than adding caveats. CI checks links, env vars and the command blocks.
+
 ## How to work a task
 
 The issue or PR body is the only task record. Don't commit research notes or plans to the repo.
@@ -93,6 +123,5 @@ The issue or PR body is the only task record. Don't commit research notes or pla
 3. Bug: write a failing test that reproduces it before fixing.
 4. Put the plan in the PR description for anything beyond a small change.
 5. Implement in small steps, running the fast test as you go.
-6. Fill in the PR verification record: commands, results, anything unverified.
-7. Promote lasting findings before merge: new invariant → area `AGENTS.md`, new term → glossary,
-   new load-bearing decision → ADR. Don't promote anything a test can enforce instead; write the test.
+6. Update docs using the table above, in the same PR.
+7. Fill in the PR verification record and docs checklist: commands, results, anything unverified.
