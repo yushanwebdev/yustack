@@ -1,0 +1,46 @@
+name: Bug
+description: Something that worked, or should work, doesn't. Written so it can be reproduced and verified.
+labels: [bug]
+body:
+  - type: textarea
+    id: symptom
+    attributes:
+      label: Symptom
+      description: What goes wrong, in one or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Exact steps, data and environment. A command or failing test is best.
+      value: |
+        1.
+    validations:
+      required: true
+  - type: textarea
+    id: expected-actual
+    attributes:
+      label: Expected vs actual
+      value: |
+        Expected:
+        Actual:
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Error messages, logs, trace IDs, screenshots.
+  - type: input
+    id: suspected-area
+    attributes:
+      label: Suspected area
+      description: File, module or path if known (e.g. src/billing/charge.ts:42).
+  - type: textarea
+    id: fixed
+    attributes:
+      label: Fixed means
+      description: The check that proves it's fixed, usually a regression test that fails today and passes after.
+    validations:
+      required: true

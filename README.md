@@ -1,0 +1,58 @@
+# agent-ready-template
+
+A documentation skeleton that lets coding agents (Claude Code, Codex, Gemini, Cursor, ...) build features and fix bugs on their own, in new or existing codebases.
+
+The structure came out of research into Anthropic's official guidance and AI Engineer conference talks. Claude, OpenAI Sol and Gemini then debated it over two rounds and agreed on it. The rule behind it:
+
+> **Commit only intent and contracts that will last. Let tests prove behaviour. Keep each task's working notes in its issue or PR.**
+
+## Use it
+
+New repo:
+
+```sh
+gh repo create my-app --template yushanwebdev/agent-ready-template --private --clone
+```
+
+Existing repo: copy the files in, then fill in the `TODO`s. To find them:
+
+```sh
+grep -rn "TODO" AGENTS.md docs/ .github/
+```
+
+## What's in it
+
+```
+AGENTS.md                        Root file every agent loads. Under ~150 lines: bootstrap, fast test command,
+                                 boundaries, copy-this-not-that patterns, which source wins, index of area docs
+CLAUDE.md                        One line, `@AGENTS.md`, so Claude Code reads the same file
+docs/product.md                  Users, core flows, non-goals, durable constraints, glossary (term → name in code)
+docs/decisions/                  ADRs, only for decisions that stop harmful changes. Active vs superseded index
+docs/runbooks/                   High-risk procedures that can't be automated yet
+docs/_templates/area-AGENTS.md   Copy to <area>/AGENTS.md next to the code: invariants, compatibility, example to copy
+.github/ISSUE_TEMPLATE/          Feature (acceptance criteria) and bug (repro, "fixed means") forms
+.github/pull_request_template.md Plan, verification record, lasting findings promoted, sign-off
+scripts/check-docs.py            Fails CI when a doc link or @import points at a missing file
+.gitignore                       Ignores .scratch/ for ephemeral research and plans
+```
+
+## The principles
+
+1. **Write down only what the code can't tell an agent.** Commands, misleading code, decisions not in the repo, things you've corrected twice. Don't describe the file tree; agents read the repo.
+2. **Load detail when it's needed.** A short root file, plus guidance next to the code, listed in the root so agents find it while investigating, not only when they start editing.
+3. **Tests are the record of what works.** Don't keep a second checklist of passing features. It drifts.
+4. **Rules that must never break go in tests, lint rules, hooks or CI.** Prose is guidance, and agents may decide it doesn't apply.
+5. **The issue or PR is the task record.** Research and plans go stale fast. If they're committed, future agents grep them and treat old `file:line` claims as fact. Before merging, promote anything lasting (an invariant, a term, a decision) into the durable docs.
+6. **Name the pattern to copy.** Brownfield repos have several eras of code, and agents copy whatever is most common, which is usually the legacy one.
+7. **Say which source wins.** Contracts > tests > production behaviour > prose, with a named person to escalate to, so agents don't "fix" quirks that are there on purpose.
+8. **Ask for evidence.** Every PR carries the commands run, their output, and anything left unverified.
+9. **Scale ceremony to the task.** A one-line fix needs no plan. A cross-module feature needs research and a reviewed plan.
+
+## Optional: enforce with Claude Code hooks
+
+Once your verify command exists, a `Stop` hook can stop Claude from finishing until it passes. See [hooks](https://code.claude.com/docs/en/hooks). Use `.claude/rules/` with `paths:` only for Claude-specific guards on edits. Area guidance belongs in `<area>/AGENTS.md` so every agent sees it.
+
+## Sources
+
+- Anthropic: [Claude Code best practices](https://code.claude.com/docs/en/best-practices), [How Claude remembers your project](https://code.claude.com/docs/en/memory), [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents), [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents), [Harness design for long-running application development](https://www.anthropic.com/engineering/harness-design-long-running-apps), [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+- AI Engineer: Dex Horthy, [Context Engineering for Complex Codebases](https://ai.engineer/talks/rmvDxxNubIg-context-engineering-for-complex-codebases) · Al Harris, [Spec-Driven Development](https://ai.engineer/talks/HY_JyxAZsiE-spec-driven-development-agentic-coding-at-faang) · Matt Pocock, [Software Fundamentals Matter More Than Ever](https://ai.engineer/talks/v4F1gFy-hqg-software-fundamentals-for-ai-coding) · Patrick Debois, [Context Is the New Code](https://ai.engineer/talks/bSG9wUYaHWU-context-is-new-code) · Sean Grove, [Specifications as the Source of Truth](https://ai.engineer/talks/8rABwKRsec4-specifications-are-the-new-code) · Alex Gavrilescu, [Backlog.md](https://ai.engineer/talks/zMXKhhwiCIc-backlog-md-terminal-kanban-board-managing-tasks)

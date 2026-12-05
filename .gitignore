@@ -1,0 +1,14 @@
+# Ephemeral agent working notes: research, plans, scratch. Never committed.
+.scratch/
+
+# Personal agent instructions
+CLAUDE.local.md
+AGENTS.local.md
+
+# Local agent settings
+.claude/settings.local.json
+
+.env
+.env.*
+!.env.example
+.DS_Store
