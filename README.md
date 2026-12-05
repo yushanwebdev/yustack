@@ -64,4 +64,3 @@ The manifests follow each tool's published plugin format. None of these install 
 
 - `/outcome` and `/deepen` apply altitude, depth and range from Felix Rieseberg's [How to be more ambitious](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/), and `/cross-review` applies its rule that a model should not judge its own work.
 - Check-first building in vertical slices, and the split between facts, procedures and enforcement, follow [mattpocock/skills](https://github.com/mattpocock/skills), [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack) and [Claude Code best practices](https://code.claude.com/docs/en/best-practices).
-- [research/2026-12-05-agent-docs-structure.md](research/2026-12-05-agent-docs-structure.md) records the research behind the original docs template that these skills grew out of.
