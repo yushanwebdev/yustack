@@ -7,6 +7,10 @@
 `check`
   - Every local Markdown link and every CLAUDE.md / AGENTS.md `@path` import resolves.
   - Every env var the code reads is listed in `.env.example`, with a comment saying what it does.
+  - No task research, plans, notes or handoff files are committed (they belong in `.scratch/` or
+    the PR/issue). Files under `docs/` are exempt. A file that must stay temporarily, such as a
+    migration plan coordinating several PRs, can opt out in its first 5 lines with:
+        <!-- keep-in-repo: owner=@someone until=<condition for deleting it> -->
 
 `run`
   - Runs the fenced blocks tagged `sh bootstrap` and `sh verify` in the root AGENTS.md, in that
@@ -170,6 +174,44 @@ def fenced_blocks(text: str, tag: str) -> list[str]:
     return blocks
 
 
+TASK_FILE_RE = re.compile(
+    r"(^|[-_.])(plans?|research|notes|progress|handoff|scratch)([-_.]|$)", re.IGNORECASE
+)
+TASK_FILE_EXTS = {".md", ".txt", ".markdown"}
+KEEP_RE = re.compile(r"<!--\s*keep-in-repo:.*\bowner=\S+.*\buntil=\S+.*-->")
+
+
+def tracked_files(root: Path) -> list[str]:
+    """Committed files only, so local untracked notes don't trip the check."""
+    try:
+        out = subprocess.run(
+            ["git", "ls-files", "-z"], cwd=root, capture_output=True, check=True
+        ).stdout.decode()
+        return [f for f in out.split("\0") if f]
+    except (OSError, subprocess.CalledProcessError):
+        return []  # not a git checkout; nothing committed to check
+
+
+def check_task_files(root: Path) -> list[str]:
+    errors = []
+    for rel in tracked_files(root):
+        path = Path(rel)
+        if path.parts[0] == ".scratch":
+            errors.append(f"{rel}: .scratch/ is for local notes only; remove it from git")
+            continue
+        if path.parts[0] == "docs" or path.suffix.lower() not in TASK_FILE_EXTS:
+            continue
+        if not TASK_FILE_RE.search(path.stem) or re.search(r"release[-_. ]?notes", path.stem, re.I):
+            continue
+        head = "\n".join((root / rel).read_text(encoding="utf-8", errors="ignore").splitlines()[:5])
+        if not KEEP_RE.search(head):
+            errors.append(
+                f"{rel}: looks like a task plan/research/notes file. Move it to the PR description,"
+                " an issue comment or .scratch/, or add <!-- keep-in-repo: owner=... until=... -->"
+            )
+    return errors
+
+
 def run_commands(root: Path) -> int:
     agents = root / "AGENTS.md"
     if not agents.exists():
@@ -205,11 +247,11 @@ def main() -> int:
     if mode == "run":
         return run_commands(root)
 
-    errors = check_links(root) + check_env(root)
+    errors = check_links(root) + check_env(root) + check_task_files(root)
     if errors:
         print("Doc check failed:\n" + "\n".join(f"  {e}" for e in errors))
         return 1
-    print("Doc check passed: links, @imports and env vars are consistent.")
+    print("Doc check passed: links, @imports, env vars and task files are fine.")
     return 0
 
 

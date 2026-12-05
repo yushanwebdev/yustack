@@ -42,6 +42,7 @@ Full check before handing off:
 # pnpm test
 ```
 
+Bug fixes start with a failing test that reproduces the bug.
 Always report evidence: the commands you ran and their output. Record anything you could not verify.
 
 ## Patterns: copy this, not that
@@ -63,6 +64,12 @@ Stop and ask a human before:
 - `TODO: anything irreversible: sending email, charging money, deleting data, deploying`
 
 Never edit: `TODO: e.g. generated/, vendor/, *.lock by hand`
+
+Task records:
+
+- Keep research and plans out of the repo: `.scratch/` (gitignored) while working, the PR description
+  or issue comments when someone else needs them. CI rejects committed plan, research and notes files.
+- Write PR bodies from `.github/pull_request_template.md`. `gh pr create --body` skips it otherwise.
 
 ## When sources disagree
 
@@ -113,15 +120,3 @@ Part of every task, in the same PR as the code. Before you finish, check your di
 
 Prefer a test, lint rule or hook over a new line of prose when it can enforce the same thing.
 Delete what's no longer true rather than adding caveats. CI checks links, env vars and the command blocks.
-
-## How to work a task
-
-The issue or PR body is the only task record. Don't commit research notes or plans to the repo.
-
-1. Read the issue: acceptance criteria (feature) or repro and expected vs actual (bug).
-2. Research the relevant code fresh. Scale this to the task: a one-line fix needs none.
-3. Bug: write a failing test that reproduces it before fixing.
-4. Put the plan in the PR description for anything beyond a small change.
-5. Implement in small steps, running the fast test as you go.
-6. Update docs using the table above, in the same PR.
-7. Fill in the PR verification record and docs checklist: commands, results, anything unverified.
