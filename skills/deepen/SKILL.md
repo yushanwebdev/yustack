@@ -50,12 +50,41 @@ Done when no step of the plan depends on an unmade choice.
 
 ## 6. Write the plan into the work file
 
-Replace the placeholder under `## Plan` in the work file with:
+Replace the placeholder under `## Plan` in the work file with these parts, under these headings.
+Every choice, step and risk gets an id (`C1`, `S1`, `R1`) so a reader can point at it, and the ids
+never change once written: a dropped item keeps its number and says 'dropped'.
 
-- **Steps**: vertical slices, each ending in a check that passes or fails.
-- **Outside check**: from question 4.
-- **Target**: from step 4.
-- **Risks**: what the attacking field found, and how each is covered.
+```markdown
+### Approach
+One paragraph: how the outcome will be reached.
+
+### Choices
+#### C1: The choice, as a statement
+- **Chosen**: what the plan does.
+- **Why**: the evidence, such as a prototype result or a constraint.
+- **Alternatives**: what was turned down, each with its reason.
+- **If reversed**: which steps and risks change.
+
+### Steps
+#### S1: A vertical slice
+- **Does**: what exists once it is done.
+- **Check**: the command or observation that passes or fails.
+- **Depends on**: ids of the choices and steps it rests on.
+
+### Risks
+#### R1: What could go wrong
+- **Found by**: the field or reviewer that found it.
+- **Cover**: the step or check that deals with it.
+
+### Outside check
+From question 4.
+
+### Target
+From step 4.
+```
+
+A choice that only the user can make gets a `- **Status**: needs you` line, with your
+recommendation under Chosen.
 
 If the design changed an acceptance criterion or the scope, edit those sections too, and tell the
 user what changed.

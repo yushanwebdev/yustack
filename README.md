@@ -25,14 +25,27 @@ A product factory for coding agents. You give `/pilot` an idea. It takes the wor
 
 This model map lives in `docs/pilot.md` in your project, created on the first run from [the default](skills/pilot/assets/pilot.md). Each row names the models, the effort, and what to use when a model cannot be reached. Edit a row to change the routing.
 
-It stops for you at six gates and nowhere else:
+It stops for you at seven gates and nowhere else:
 
 1. **Outcome and criteria**: you agree what done means, once, at the start.
-2. **Preference**: a product or taste choice no prototype can settle.
-3. **Irreversible action**: migrations, deleting data, sending email, charging money, permissions, breaking a public contract.
-4. **Known risk**: a finding or failing check that has used up its retries, or a criterion that cannot be verified.
-5. **Missing access**: a credential or dataset only you can supply.
-6. **Merge and deploy**: it opens the pull request and stops. You merge.
+2. **Plan**: you review the whole plan as a page, discuss it, and change any choice before code is written.
+3. **Preference**: a product or taste choice no prototype can settle.
+4. **Irreversible action**: migrations, deleting data, sending email, charging money, permissions, breaking a public contract.
+5. **Known risk**: a finding or failing check that has used up its retries, or a criterion that cannot be verified.
+6. **Missing access**: a credential or dataset only you can supply.
+7. **Merge and deploy**: it opens the pull request and stops. You merge.
+
+### Reviewing the plan
+
+Before any code is written, the pilot turns the work file's plan into one self-contained page in `.pilot/plan/` (never committed) and gives you the link. The page is ordered by what a reader needs first:
+
+1. **Overview**: the outcome, how it will be proved, the approach, and which choices need your call.
+2. **Choices**: what was decided, why, what was turned down, and what a reversal would change. These are the cheapest things to change now, so they come first.
+3. **Steps**: the build order, each with the check that ends it.
+4. **Risks**: what the red team found and how the plan covers it.
+5. **Scope and decisions so far**: what done means, what is left out, what you have already answered.
+
+Every choice, step and risk has an id (`C2`, `S3`, `R1`). Comment on any item or mark a choice to change, then copy your review from the bar at the bottom and paste it to the agent. It answers, has the planner revise the plan, rebuilds the page and tells you what changed by id. When you have no notes left, the same button copies an approval, which carries the plan's version so a stale page cannot approve a newer plan.
 
 Questions are batched into one message, each with a recommendation, and every answer is recorded in the work file. Run `/pilot` with no idea to resume open work.
 

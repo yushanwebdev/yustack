@@ -29,21 +29,54 @@ pinned id for a newer one. The user edits that file to change the routing; do no
 |---|---|---|---|
 | 1 | outcome | 1 | the work file holds Outcome to Needs |
 | 2 | deepen | 2, 3, 4 | the Plan section is written and answers the red team |
+| | plan review | you, with the user | the user has approved the plan (step 3 below) |
 | 3 | build | 5, 6 | the Evidence section covers every criterion |
 | 4 | cross-review | 7 | the Review section holds a verdict |
 | 5 | release | 8 | the pull request is open |
 
-A small change skips stages 2 and 4 (steps 2, 3, 4 and 7). An idea that outcome splits into several work files runs them
+A small change skips stages 2 and 4 (steps 2, 3, 4 and 7) and the plan review. An idea that outcome splits into several work files runs them
 in number order, each through all its stages, unless two touch different files and can run at once.
 
 Where a stage skill says to show the user something, or to wait until the user has read it, write
-it to the work file and continue. The gates in step 4 are the only places you stop. Running
+it to the work file and continue. The gates in step 5 are the only places you stop. Running
 `/pilot` is the user's request to open the pull request, so stage 5 opens it without asking.
 
 When any reviewer's verdict is not 'ready', send the findings back to the builder and review again.
 After the number of rounds `docs/pilot.md` allows on the same finding, stop looping: it is a gate.
 
-## 3. Hand work to other models
+## 3. Review the plan with the user
+
+No code is written until the user has approved the plan. After stage 2, and again after every
+change to the plan:
+
+1. **Build the page.** Run the script beside this skill:
+   `python3 <this skill's folder>/assets/plan-site.py docs/work/NNN-short-title.md`. It writes one
+   self-contained page to `.pilot/plan/` and prints the page's path and the plan's version. Add
+   `.pilot/` to `.gitignore` if it is missing: the page is a view of the work file and is never
+   committed. Check the page lists every choice, step and risk in the Plan section; if one is
+   missing, its heading in the work file does not follow deepen's format, so have the planner fix it.
+2. **Hand it over.** Give the user the page's path as a link and, in three lines at most, what the
+   plan does, how many choices it made, and which ones are marked 'needs you'. Then stop: this is
+   gate 2.
+3. **Discuss.** The user may ask questions, or paste a review copied from the page, which names
+   items by id. Answer questions from the work file and the repo, quoting ids. A question you
+   cannot answer from them goes to the step 3 model, and you relay its answer. Do not defend the
+   plan: give the reasoning, the alternatives, and what a change would cost.
+4. **Change.** When the user wants something changed, record the request and the date under
+   `## Decisions`, then delegate the revision to the step 3 model with the user's words, the ids
+   named, and the instruction to keep every id stable. A changed choice also goes back to the step
+   4 models for the steps and risks that rest on it. Rebuild the page and tell the user what
+   changed, by id. Change the outcome or the acceptance criteria the same way, through the step 1
+   model.
+5. **Approve.** The plan is approved when the user says so, or pastes 'Plan approved' from the
+   page. Compare the version in the pasted line with the version the script last printed: if they
+   differ, the user read an older page, so say what changed since and ask again. Record the
+   approval, its date and the version under `## Decisions`, then start stage 3.
+
+After approval, a change to a choice or to the order of the steps during the build reopens this
+review for the items that changed. A change inside one step does not.
+
+## 4. Hand work to other models
 
 Delegate every step, always, even when you are the model its row names. Keep for yourself only
 the gates, the routing, and reading results.
@@ -65,7 +98,7 @@ the gates, the routing, and reading results.
   substitution under `## Decisions`. If that fails too, it is a missing-access gate.
 - One builder takes one slice or one work file. Run no more builders at once than the limit allows.
 - The reviewers run in a fresh context and never come from the builder's vendor. If that cannot
-  be met, record 'review was not independent' in the Review section and raise it at gate 4.
+  be met, record 'review was not independent' in the Review section and raise it at gate 5.
 - After the red team (step 4), send its findings to the step 3 model to answer in the Plan section.
 
 **The brief.** A delegate knows nothing you do not tell it. Every brief has:
@@ -79,21 +112,23 @@ the gates, the routing, and reading results.
 **The result.** A delegate's report is a claim. Before moving on, read the section it wrote in the
 work file, read the diff, and rerun one check yourself. Two builders never write the same files.
 
-## 4. Stop only at a gate
+## 5. Stop only at a gate
 
 Stop and ask the user only for these. Everything else you decide, record, and continue.
 
 1. **Outcome and criteria.** After stage 1: the outcome sentence, the signal and the acceptance
    criteria. Ask once, with the whole work file summarised.
-2. **Preference.** A product or taste choice that no prototype or measurement can settle.
-3. **Irreversible action.** Any row marked 'human review' in the `## Rules` table of `AGENTS.md`,
+2. **Plan.** After stage 2: the review in step 3. The only gate that is a conversation.
+3. **Preference.** A product or taste choice that no prototype or measurement can settle. During
+   planning it waits for gate 2, as a choice marked 'needs you'.
+4. **Irreversible action.** Any row marked 'human review' in the `## Rules` table of `AGENTS.md`,
    and anything that cannot be undone: a migration, deleting data, sending email, charging money,
    changing permissions, breaking a public contract.
-4. **Known risk.** A review finding or a failing check that has used up its limit in
+5. **Known risk.** A review finding or a failing check that has used up its limit in
    `docs/pilot.md`, a criterion that cannot be verified, a review that was not independent.
-5. **Missing access.** A credential, account or dataset in the work file's Needs that only the
+6. **Missing access.** A credential, account or dataset in the work file's Needs that only the
    user can supply, or an environment with no way to delegate.
-6. **Merge and deploy.** After stage 5, the user merges or tells you to. Never merge or deploy
+7. **Merge and deploy.** After stage 5, the user merges or tells you to. Never merge or deploy
    on your own.
 
 At a gate:
@@ -107,11 +142,11 @@ At a gate:
 
 After the answer, continue without further confirmation.
 
-## 5. Finish
+## 6. Finish
 
-The run ends at gate 6 with one message: what was built, the pull request, where the evidence and
+The run ends at gate 7 with one message: what was built, the pull request, where the evidence and
 review are in the work file, and exactly what the user must do next. After the merge, run the
 release skill's closing step so the work file's status becomes `shipped`.
 
 Done when the pull request is open, every acceptance criterion has evidence, and the latest review
-verdict is 'ready' or the user accepted the open risks at gate 4.
+verdict is 'ready' or the user accepted the open risks at gate 5.

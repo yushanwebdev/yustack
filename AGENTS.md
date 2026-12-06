@@ -7,7 +7,7 @@ intentional: leave them unresolved here.
 ## Commands
 
 ```sh verify
-python3 -c "import ast; ast.parse(open('skills/build/assets/check-docs.py').read())"
+python3 -c "import ast; [ast.parse(open(f).read()) for f in ('skills/build/assets/check-docs.py', 'skills/pilot/assets/plan-site.py')]"
 python3 -c "import json,sys; [json.load(open(f)) for f in ('.claude-plugin/plugin.json', '.claude-plugin/marketplace.json')]"
 python3 -c "import json; m=[json.load(open(f)) for f in ('.claude-plugin/plugin.json', '.codex-plugin/plugin.json', '.antigravity-plugin/plugin.json')]; json.load(open('.agents/plugins/marketplace.json')); assert len({(x['name'], x['version']) for x in m}) == 1, 'plugin manifests disagree on name or version'"
 ```
@@ -27,6 +27,8 @@ python3 -c "import json; m=[json.load(open(f)) for f in ('.claude-plugin/plugin.
   and `.antigravity-plugin/`. Antigravity's schema rejects unknown fields, so add only fields its docs list.
 - `pilot` drives the other five skills by name, so it is the one skill that does not work when copied
   alone. Its override of their 'show the user' steps lives only in `skills/pilot/SKILL.md`.
+- `skills/pilot/assets/plan-site.py` reads the Plan headings that `skills/deepen/SKILL.md` step 6 defines
+  (`### Choices`, `#### C1: ...`, `- **Chosen**: ...`). Change the format in both or the page loses items.
 - Some installers copy one skill folder at a time, so a shared folder across skills would break them.
 - `skills/build/assets/check-docs.py` skips `.claude`, `.agents`, `.codex`, `.cursor` and `.gemini`,
   because installed skill assets contain links that only resolve after copying.
