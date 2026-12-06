@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "yustack",
   "displayName": "yustack",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "A product factory: one orchestrator skill and five lifecycle skills take an idea to an open pull request and stop only for human decisions.",
   "suggestedPrompts": [
     "Pilot this idea to a pull request and come back only when you need a decision",
