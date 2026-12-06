@@ -32,7 +32,8 @@ Written by pilot: each question put to the user, the answer, and the date.
 
 ## Plan
 
-Written by deepen: steps as vertical slices, the outside check, the target, risks and their cover.
+Written by deepen: the approach, then choices (C1), steps (S1) and risks (R1) with ids, the outside
+check and the target.
 
 ## Evidence
 
